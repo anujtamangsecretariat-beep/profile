@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Anuj Tamang monogram">
+  <rect width="64" height="64" fill="#1b2d24"/>
+  <path d="M13.5 49 32 14.5 50.5 49" fill="none" stroke="#f4f0e7" stroke-width="3.8" stroke-linejoin="round"/>
+  <path d="M22 37h20" fill="none" stroke="#9db3a2" stroke-width="3.2"/>
+  <circle cx="50.5" cy="14.5" r="2.6" fill="#c7d5c8"/>
+</svg>

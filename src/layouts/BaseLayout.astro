@@ -1,0 +1,253 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import T from '../components/T.astro';
+import { site } from '../data/site.js';
+
+const {
+  titleEn,
+  titleNe,
+  descriptionEn,
+  descriptionNe,
+  path = '/',
+  ogImage = '/og/default.jpg',
+  noindex = false,
+  personSchema = false,
+} = Astro.props;
+
+const canonicalPath = path === '/' ? '/' : `${path.replace(/\/+$/, '')}/`;
+const canonical = new URL(canonicalPath, site.url).toString();
+const imageUrl = new URL(ogImage, site.url).toString();
+
+const socialLinks = Object.values(site.social).filter(Boolean);
+
+const person = personSchema
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: 'Anuj Tamang',
+      alternateName: 'अनुज तामाङ',
+      url: site.url,
+      image: new URL('/og/default.jpg', site.url).toString(),
+      description:
+        'Anuj Tamang is from Nepal. His personal website is about kindness, courage, service, and the future he hopes to help build.',
+      address: {
+        '@type': 'PostalAddress',
+        addressCountry: 'NP',
+      },
+      knowsLanguage: [
+        { '@type': 'Language', name: 'English' },
+        { '@type': 'Language', name: 'Nepali' },
+      ],
+      ...(socialLinks.length > 0 ? { sameAs: socialLinks } : {}),
+    }
+  : null;
+---
+
+<!doctype html>
+<html
+  lang="en"
+  data-lang="en"
+  data-title-en={titleEn}
+  data-title-ne={titleNe}
+  data-description-en={descriptionEn}
+  data-description-ne={descriptionNe}
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titleEn}</title>
+    <meta name="description" content={descriptionEn} />
+    <meta name="author" content="Anuj Tamang" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#ffffff" />
+    {noindex ? (
+      <meta name="robots" content="noindex, nofollow" />
+    ) : (
+      <meta name="robots" content="index, follow, max-image-preview:large" />
+    )}
+
+    {!noindex && <link rel="canonical" href={canonical} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Anuj Tamang" />
+    <meta property="og:title" content={titleEn} />
+    <meta property="og:description" content={descriptionEn} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ne_NP" />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Anuj Tamang (अनुज तामाङ) — personal website from Nepal" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titleEn} />
+    <meta name="twitter:description" content={descriptionEn} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content="Anuj Tamang (अनुज तामाङ) — personal website from Nepal" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <link
+      rel="preload"
+      href="/fonts/noto-serif-devanagari-var.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      href="/fonts/fraunces-normal-var.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      href="/fonts/manrope-latin-var.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+
+    {person && (
+      <script type="application/ld+json" set:html={JSON.stringify(person)} />
+    )}
+
+    <script is:inline>
+      (function () {
+        'use strict';
+
+        var STORAGE_KEY = 'anuj-lang';
+        var root = document.documentElement;
+        var langs = { en: 'en_US', ne: 'ne_NP' };
+        var opposite = { en: 'ne_NP', ne: 'en_US' };
+
+        root.classList.add('js');
+
+        function readStoredLanguage() {
+          try {
+            var value = window.localStorage.getItem(STORAGE_KEY);
+            return value === 'en' || value === 'ne' ? value : null;
+          } catch (error) {
+            return null;
+          }
+        }
+
+        function browserLanguage() {
+          var languages = navigator.languages || [navigator.language || 'en'];
+          for (var i = 0; i < languages.length; i += 1) {
+            var value = String(languages[i]).toLowerCase();
+            if (value.indexOf('ne') === 0) return 'ne';
+            if (value.indexOf('en') === 0) return 'en';
+          }
+          return 'en';
+        }
+
+        function setMeta(selector, value) {
+          if (!value) return;
+          var nodes = document.querySelectorAll(selector);
+          for (var i = 0; i < nodes.length; i += 1) {
+            nodes[i].setAttribute('content', value);
+          }
+        }
+
+        function setLanguage(lang, persist) {
+          if (lang !== 'en' && lang !== 'ne') return;
+
+          root.setAttribute('data-lang', lang);
+          root.setAttribute('lang', lang);
+
+          var title = root.getAttribute('data-title-' + lang);
+          var description = root.getAttribute('data-description-' + lang);
+
+          if (title) document.title = title;
+          setMeta('meta[name="description"]', description);
+          setMeta('meta[property="og:title"]', title);
+          setMeta('meta[property="og:description"]', description);
+          setMeta('meta[property="og:locale"]', langs[lang]);
+          setMeta('meta[property="og:locale:alternate"]', opposite[lang]);
+          setMeta('meta[name="twitter:title"]', title);
+          setMeta('meta[name="twitter:description"]', description);
+
+          var images = document.querySelectorAll('img[data-alt-en][data-alt-ne]');
+          for (var i = 0; i < images.length; i += 1) {
+            var alternative = images[i].getAttribute('data-alt-' + lang);
+            if (alternative) images[i].setAttribute('alt', alternative);
+          }
+
+          var buttons = document.querySelectorAll('[data-lang-switch]');
+          for (var j = 0; j < buttons.length; j += 1) {
+            var isCurrent = buttons[j].getAttribute('data-lang-switch') === lang;
+            buttons[j].setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+          }
+
+          if (persist) {
+            try {
+              window.localStorage.setItem(STORAGE_KEY, lang);
+            } catch (error) {
+              /* The preference still applies for this page. */
+            }
+          }
+        }
+
+        var initial = readStoredLanguage() || browserLanguage();
+        setLanguage(initial, false);
+
+        document.addEventListener('click', function (event) {
+          var target = event.target;
+          if (!(target instanceof Element)) return;
+          var button = target.closest('[data-lang-switch]');
+          if (!button) return;
+          setLanguage(button.getAttribute('data-lang-switch'), true);
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+          setLanguage(root.getAttribute('data-lang') || initial, false);
+        });
+      })();
+    </script>
+  </head>
+
+  <body id="top">
+    <a class="skip-link" href="#main"><T k="a11y.skip" /></a>
+    <Header path={path} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+
+    <script is:inline>
+      (function () {
+        var items = document.querySelectorAll('[data-reveal]');
+        if (!items.length) return;
+
+        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (reduceMotion || !('IntersectionObserver' in window)) {
+          for (var i = 0; i < items.length; i += 1) items[i].classList.add('is-visible');
+          return;
+        }
+
+        var observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+        );
+
+        for (var j = 0; j < items.length; j += 1) observer.observe(items[j]);
+      })();
+    </script>
+  </body>
+</html>

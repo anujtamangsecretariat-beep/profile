@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import T from '../components/T.astro';
+import Contour from '../components/Contour.astro';
+import { translationsFor } from '../lib/i18n';
+import type { PageMeta } from '../lib/types';
+
+const page = translationsFor<PageMeta>('meta.pages.notFound');
+---
+
+<BaseLayout
+  titleEn={page.en.title}
+  titleNe={page.ne.title}
+  descriptionEn={page.en.description}
+  descriptionNe={page.ne.description}
+  path="/404"
+  noindex
+>
+  <section class="notfound" aria-labelledby="notfound-title">
+    <Contour class="notfound-contour" />
+    <div class="shell notfound-inner">
+      <p class="notfound-code" aria-hidden="true"><T k="notFound.eyebrow" /></p>
+      <div class="notfound-content">
+        <p class="eyebrow"><T k="notFound.eyebrow" /></p>
+        <T k="notFound.heading" as="h1" class="display" id="notfound-title" />
+        <p><T k="notFound.body" /></p>
+        <div class="notfound-actions">
+          <a class="btn btn--primary" href="/">
+            <T k="notFound.home" />
+            <span aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn--ghost" href="/contact">
+            <T k="notFound.contact" />
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

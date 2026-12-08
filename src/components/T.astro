@@ -1,0 +1,17 @@
+---
+import { translationsFor } from '../lib/i18n';
+
+const {
+  k,
+  as: Tag = 'span',
+  class: className,
+  ...attrs
+} = Astro.props;
+
+const values = translationsFor(k);
+---
+
+<Tag class={className} data-i18n={k} {...attrs}>
+  <span lang="en" data-lang-block="en" set:html={values.en}></span>
+  <span lang="ne" data-lang-block="ne" set:html={values.ne}></span>
+</Tag>

@@ -1,0 +1,313 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import T from '../components/T.astro';
+import Contour from '../components/Contour.astro';
+import { site } from '../data/site.js';
+import { translationsFor } from '../lib/i18n';
+import type { Language } from '../lib/i18n';
+import type { PageMeta } from '../lib/types';
+
+const page = translationsFor<PageMeta>('meta.pages.contact');
+const copyMessages = {
+  copied: translationsFor('common.copied'),
+  failed: translationsFor('common.copyFailed'),
+};
+const languages: Language[] = ['en', 'ne'];
+
+const email = site.email;
+const phone = site.phone;
+const telHref = phone ? `tel:${phone.replace(/[^\d+]/g, '')}` : null;
+---
+
+<BaseLayout
+  titleEn={page.en.title}
+  titleNe={page.ne.title}
+  descriptionEn={page.en.description}
+  descriptionNe={page.ne.description}
+  path="/contact"
+  ogImage="/og/contact.jpg"
+>
+  <section class="contact-hero" aria-labelledby="contact-title">
+    <div class="contact-hero-art" aria-hidden="true">
+      <img src="/images/33.jpeg" alt="" width="1248" height="503" />
+    </div>
+    <Contour class="contact-hero-contour" />
+    <div class="shell">
+      <p class="eyebrow"><T k="contact.hero.eyebrow" /></p>
+      <T k="contact.hero.heading" as="h1" class="contact-title" id="contact-title" />
+      <p class="contact-intro"><T k="contact.hero.intro" /></p>
+    </div>
+  </section>
+
+  <section class="contact-body" aria-labelledby="contact-card-title">
+    <div class="shell">
+      <div class="contact-card contact-card--reach" data-reveal>
+        <div class="contact-card-head">
+          <p class="eyebrow"><T k="contact.card.label" /></p>
+          <T k="contact.card.heading" as="h2" class="display" id="contact-card-title" />
+        </div>
+
+        <div class="contact-channels">
+          <div class="contact-channel">
+            <p class="channel-label"><T k="contact.card.phone" /></p>
+            {phone ? (
+              <a class="channel-value" href={telHref}>{phone}</a>
+            ) : (
+              <div class="channel-pending">
+                <p class="channel-value"><T k="contact.card.phoneMissing" /></p>
+                <span class="status-pill"><T k="common.pending" /></span>
+              </div>
+            )}
+          </div>
+
+          <div class="contact-channel">
+            <p class="channel-label"><T k="common.email" /></p>
+            {email ? (
+              <>
+                <div class="email-row">
+                  <a class="email-value" href={`mailto:${email}`}>{email}</a>
+                  <button
+                    class="copy-button"
+                    type="button"
+                    data-copy-email={email}
+                    data-copied-en={copyMessages.copied.en}
+                    data-copied-ne={copyMessages.copied.ne}
+                    data-failed-en={copyMessages.failed.en}
+                    data-failed-ne={copyMessages.failed.ne}
+                  >
+                    <span class="copy-label"><T k="common.copyEmail" /></span>
+                    <span class="copy-success"><T k="common.copied" /></span>
+                    <span class="copy-failure"><T k="common.copyFailed" /></span>
+                  </button>
+                </div>
+                <p class="channel-hint"><T k="common.emailHint" /></p>
+                <p class="sr-only" aria-live="polite" data-copy-live></p>
+              </>
+            ) : (
+              <div class="channel-pending">
+                <p class="channel-value"><T k="contact.card.emailMissing" /></p>
+                <span class="status-pill"><T k="common.pending" /></span>
+              </div>
+            )}
+          </div>
+
+          <div class="contact-channel">
+            <p class="channel-label"><T k="common.location" /></p>
+            <p class="location-value"><T k="contact.card.locationValue" /></p>
+          </div>
+        </div>
+
+        <div class="reach-block">
+          {email ? (
+            <>
+              <div class="contact-card-head">
+                <p class="eyebrow"><T k="contact.form.label" /></p>
+                <h2 class="reach-heading" id="reach-form-title"><T k="contact.form.heading" /></h2>
+              </div>
+
+              <form
+                id="reach-form"
+                class="reach-form"
+                data-email={email}
+                data-subject-en={translationsFor('contact.form.subject').en}
+                data-subject-ne={translationsFor('contact.form.subject').ne}
+                novalidate
+              >
+                <div class="reach-field">
+                  <label class="reach-label" for="reach-name"><T k="contact.form.nameLabel" /></label>
+                  <input
+                    class="reach-input"
+                    id="reach-name"
+                    name="name"
+                    type="text"
+                    autocomplete="name"
+                    data-placeholder-en={translationsFor('contact.form.namePlaceholder').en}
+                    data-placeholder-ne={translationsFor('contact.form.namePlaceholder').ne}
+                  />
+                </div>
+
+                <div class="reach-field">
+                  <label class="reach-label" for="reach-phone"><T k="contact.form.phoneLabel" /></label>
+                  <input
+                    class="reach-input"
+                    id="reach-phone"
+                    name="phone"
+                    type="tel"
+                    autocomplete="tel"
+                    inputmode="tel"
+                    data-placeholder-en={translationsFor('contact.form.phonePlaceholder').en}
+                    data-placeholder-ne={translationsFor('contact.form.phonePlaceholder').ne}
+                  />
+                </div>
+
+                <div class="reach-field">
+                  <label class="reach-label" for="reach-message"><T k="contact.form.messageLabel" /></label>
+                  <textarea
+                    class="reach-input reach-textarea"
+                    id="reach-message"
+                    name="message"
+                    rows="8"
+                    required
+                    data-placeholder-en={translationsFor('contact.form.messagePlaceholder').en}
+                    data-placeholder-ne={translationsFor('contact.form.messagePlaceholder').ne}
+                  ></textarea>
+                </div>
+
+                <div class="reach-actions">
+                  <button class="btn btn--primary" type="submit">
+                    <T k="contact.form.submit" />
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+
+                <p class="reach-hint"><T k="contact.form.hint" /></p>
+                <p class="sr-only" aria-live="polite" data-reach-live></p>
+              </form>
+            </>
+          ) : (
+            <div class="channel-pending">
+              <p class="channel-value"><T k="contact.form.pendingNote" /></p>
+              <span class="status-pill"><T k="common.pending" /></span>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const copyButtons = document.querySelectorAll('[data-copy-email]');
+
+  function fallbackCopy(text: string) {
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.setAttribute('readonly', '');
+    field.style.position = 'fixed';
+    field.style.top = '-9999px';
+    document.body.appendChild(field);
+    field.select();
+
+    let copied = false;
+    try {
+      const legacyDocument = document as unknown as {
+        execCommand?: (commandId: string) => boolean;
+      };
+      copied = legacyDocument.execCommand?.('copy') ?? false;
+    } catch (error) {
+      copied = false;
+    }
+
+    field.remove();
+    if (!copied) throw new Error('Copy command failed');
+  }
+
+  async function copyText(text: string) {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    fallbackCopy(text);
+  }
+
+  function announce(button: Element, state: 'copied' | 'failed') {
+    const live = button.parentElement?.parentElement?.querySelector('[data-copy-live]');
+    if (!(live instanceof HTMLElement)) return;
+
+    const lang = document.documentElement.getAttribute('data-lang') === 'ne' ? 'ne' : 'en';
+    const message = button.getAttribute(`data-${state}-${lang}`);
+    if (message) live.textContent = message;
+  }
+
+  copyButtons.forEach((button) => {
+    button.addEventListener('click', async () => {
+      const email = button.getAttribute('data-copy-email');
+      if (!email) return;
+
+      try {
+        await copyText(email);
+        button.setAttribute('data-state', 'copied');
+        announce(button, 'copied');
+      } catch (error) {
+        button.setAttribute('data-state', 'failed');
+        announce(button, 'failed');
+      }
+
+      window.setTimeout(() => {
+        button.removeAttribute('data-state');
+      }, 2800);
+    });
+  });
+
+  // Apply the right placeholder for the active language.
+  function applyPlaceholders() {
+    const lang = document.documentElement.getAttribute('data-lang') === 'ne' ? 'ne' : 'en';
+    document
+      .querySelectorAll<HTMLElement>('[data-placeholder-en][data-placeholder-ne]')
+      .forEach((field) => {
+        field.setAttribute('placeholder', field.getAttribute(`data-placeholder-${lang}`) ?? '');
+      });
+  }
+  applyPlaceholders();
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    if (event.target.closest('[data-lang-switch]')) applyPlaceholders();
+  });
+
+  // Message form → Gmail app / Gmail web compose, message pre-filled.
+  const reachForm = document.getElementById('reach-form') as HTMLFormElement | null;
+
+  function reachMessageParts(form: HTMLFormElement) {
+    const nameInput = form.querySelector<HTMLInputElement>('input[name="name"]');
+    const phoneInput = form.querySelector<HTMLInputElement>('input[name="phone"]');
+    const messageInput = form.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
+    const name = (nameInput?.value ?? '').trim();
+    const phone = (phoneInput?.value ?? '').trim();
+    const message = (messageInput?.value ?? '').trim();
+    return { name, phone, message, messageInput };
+  }
+
+  function reachLang() {
+    return document.documentElement.getAttribute('data-lang') === 'ne' ? 'ne' : 'en';
+  }
+
+  if (reachForm) {
+    reachForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const { name, phone, message, messageInput } = reachMessageParts(reachForm);
+
+      if (!message) {
+        messageInput?.focus();
+        messageInput?.setAttribute('aria-invalid', 'true');
+        return;
+      }
+      messageInput?.removeAttribute('aria-invalid');
+
+      const to = reachForm.getAttribute('data-email') ?? '';
+      const template = reachForm.getAttribute(`data-subject-${reachLang()}`) ?? 'Message from the website';
+      const subject = name ? `${template} — ${name}` : template;
+      const body = [name, phone ? `Mobile: ${phone}` : '', message]
+        .filter(Boolean)
+        .join('\n\n');
+
+      const mailtoUrl =
+        `mailto:${to}` +
+        `?subject=${encodeURIComponent(subject)}` +
+        `&body=${encodeURIComponent(body)}`;
+
+      const gmailUrl =
+        'https://mail.google.com/mail/?view=cm&fs=1' +
+        (to ? `&to=${encodeURIComponent(to)}` : '') +
+        `&su=${encodeURIComponent(subject)}` +
+        `&body=${encodeURIComponent(body)}`;
+
+      // Phones/tablets: mailto:// opens the installed mail app (Gmail by default on Android).
+      // Desktop has no Gmail app, so the Gmail web compose opens there instead.
+      const isTouchDevice =
+        window.matchMedia('(pointer: coarse)').matches ||
+        /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+
+      window.location.href = isTouchDevice ? mailtoUrl : gmailUrl;
+    });
+  }
+</script>

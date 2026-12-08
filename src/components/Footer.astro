@@ -1,0 +1,23 @@
+---
+import T from './T.astro';
+import Contour from './Contour.astro';
+import SocialLinks from './SocialLinks.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <Contour class="footer-contour" />
+
+  <div class="shell footer-social-row">
+    <SocialLinks />
+  </div>
+
+  <div class="shell footer-bottom">
+    <p>© {year} <span class="footer-copyright-name"><T k="brand.name" /></span>. <T k="footer.rights" /></p>
+    <a class="back-to-top" href="#top">
+      <span class="back-to-top-arrow" aria-hidden="true">↑</span>
+      <span><T k="footer.backToTop" /></span>
+    </a>
+  </div>
+</footer>

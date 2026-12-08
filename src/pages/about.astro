@@ -1,0 +1,110 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import T from '../components/T.astro';
+import portrait from '../assets/anuj-portrait-square.jpg';
+import essayBg from '../assets/nepal-flag-himalaya-wide.png';
+import { translationsFor } from '../lib/i18n';
+import type { Language } from '../lib/i18n';
+import type { PageMeta } from '../lib/types';
+
+const page = translationsFor<PageMeta>('meta.pages.about');
+const portraitAlt = translationsFor('about.hero.imageAlt');
+const paragraphs = translationsFor<string[]>('about.essay.paragraphs');
+const languages: Language[] = ['en', 'ne'];
+---
+
+<BaseLayout
+  titleEn={page.en.title}
+  titleNe={page.ne.title}
+  descriptionEn={page.en.description}
+  descriptionNe={page.ne.description}
+  path="/about"
+  ogImage="/og/about.jpg"
+>
+  <section class="about-hero">
+    <div class="shell">
+      <div class="about-hero-grid">
+        <div class="about-hero-copy" data-reveal>
+          <p class="eyebrow"><T k="about.hero.eyebrow" /></p>
+          <T k="about.hero.name" as="h1" class="about-hero-name" id="about-hero-name" />
+          <T k="about.hero.headline" as="p" class="about-hero-headline" />
+          <T k="about.hero.intro" as="p" class="about-hero-intro" />
+          <T k="about.hero.support" as="p" class="about-hero-support" />
+        </div>
+
+        <figure class="about-hero-figure" data-reveal>
+          <div class="about-hero-frame">
+            <Image
+              src={portrait}
+              alt={portraitAlt.en}
+              widths={[400, 600, 800, 960]}
+              sizes="(max-width: 960px) 88vw, 430px"
+              format="webp"
+              quality={88}
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              data-alt-en={portraitAlt.en}
+              data-alt-ne={portraitAlt.ne}
+            />
+          </div>
+          <figcaption>
+            <span><T k="about.hero.imageCaption" /></span>
+            <span aria-hidden="true"><T k="about.hero.index" /></span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-essay">
+    <div class="essay-bg" aria-hidden="true">
+      <Image
+        src={essayBg}
+        alt=""
+        widths={[960, 1440, 1920, 2400]}
+        sizes="100vw"
+        format="webp"
+        quality={72}
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+    <div class="essay-veil" aria-hidden="true"></div>
+
+    <div class="shell">
+      {languages.map((code) => (
+        <div data-lang-block={code} lang={code}>
+          <div class="essay-body essay-plain">
+            {paragraphs[code].map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="closing closing--about" aria-labelledby="about-closing-title">
+    <div class="shell closing-grid">
+      <div data-reveal>
+        <p class="eyebrow"><T k="about.closing.eyebrow" /></p>
+        <T k="about.closing.heading" as="h2" class="display" id="about-closing-title" />
+      </div>
+      <div class="closing-side" data-reveal>
+        <p><T k="about.closing.body" /></p>
+        <div class="closing-actions">
+          <a class="btn btn--primary" href="/contact">
+            <T k="about.closing.ctaContact" />
+            <span aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn--ghost" href="/">
+            <T k="about.closing.ctaHome" />
+            <span aria-hidden="true">↖</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,161 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import T from '../components/T.astro';
+import Contour from '../components/Contour.astro';
+import portrait from '../assets/anuj-portrait-tall.jpg';
+import { translationsFor } from '../lib/i18n';
+import type { Language } from '../lib/i18n';
+import type { PageMeta } from '../lib/types';
+
+interface Principle {
+  numeral: string;
+  title: string;
+  desc: string;
+}
+
+const page = translationsFor<PageMeta>('meta.pages.home');
+const heroAlt = translationsFor('home.hero.imageAlt');
+const principles = translationsFor<Principle[]>('home.principles.items');
+const languages: Language[] = ['en', 'ne'];
+---
+
+<BaseLayout
+  titleEn={page.en.title}
+  titleNe={page.ne.title}
+  descriptionEn={page.en.description}
+  descriptionNe={page.ne.description}
+  path="/"
+  ogImage="/og/default.jpg"
+  personSchema
+>
+  <section class="hero" aria-labelledby="hero-title">
+    <Contour class="hero-contour" />
+    <div class="shell">
+      <div class="hero-top">
+        <p class="eyebrow hero-eyebrow"><T k="home.hero.eyebrow" /></p>
+        <p class="hero-top-note" aria-hidden="true"><T k="home.hero.index" /></p>
+      </div>
+
+      <div class="hero-masthead">
+        <h1 class="hero-name" id="hero-title">
+          <span data-lang-block="ne">
+            <span class="hero-name-ne" lang="ne">अनुज तामाङ</span>
+            <span class="hero-name-en" lang="en">Anuj Tamang</span>
+          </span>
+          <span data-lang-block="en">
+            <span class="hero-name-ne hero-name-ne--latin" lang="en">Anuj Tamang</span>
+            <span class="hero-name-en hero-name-en--nepali" lang="ne">अनुज तामाङ</span>
+          </span>
+        </h1>
+      </div>
+
+      <div class="hero-body">
+        <div class="hero-copy">
+          <p class="hero-statement"><T k="home.hero.statement" /></p>
+          <p class="hero-intro"><T k="home.hero.intro" /></p>
+
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="/about">
+              <T k="home.hero.primary" />
+              <span aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn--ghost" href="/contact">
+              <T k="home.hero.secondary" />
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <figure class="hero-figure">
+          <div class="hero-image-frame">
+            <Image
+              src={portrait}
+              alt={heroAlt.en}
+              widths={[400, 600, 800, 960]}
+              sizes="(max-width: 820px) 92vw, (max-width: 1100px) 38vw, 430px"
+              format="webp"
+              quality={84}
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              data-alt-en={heroAlt.en}
+              data-alt-ne={heroAlt.ne}
+            />
+          </div>
+          <figcaption>
+            <span><T k="home.hero.imageCaption" /></span>
+            <span class="fig-index" aria-hidden="true"><T k="home.hero.index" /></span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="hero-meta">
+        <span><T k="brand.location" /></span>
+        <span><T k="home.hero.themes" /></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section about-preview" aria-labelledby="home-about-title">
+    <div class="shell">
+      <div class="section-head about-preview-head" data-reveal>
+        <p class="eyebrow"><T k="home.about.label" /></p>
+        <div>
+          <T k="home.about.heading" as="h2" class="display" id="home-about-title" />
+          <p class="lead"><T k="home.about.body" /></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark principles" aria-labelledby="principles-title">
+    <Contour class="section-contour" />
+    <div class="shell">
+      <div class="section-head section-head--dark" data-reveal>
+        <p class="eyebrow"><T k="home.principles.label" /></p>
+        <T k="home.principles.heading" as="h2" class="display" id="principles-title" />
+      </div>
+
+      {languages.map((code) => (
+        <div data-lang-block={code} lang={code}>
+          <div class="principles-list">
+            {principles[code].map((item) => (
+              <article class="principle" style="grid-template-columns: 1fr;">
+                <div>
+                  <h3 style="max-width: none; text-align: center;">{item.title}</h3>
+                </div>
+                <div style="width: 100%; text-align: left;">
+                  <p style="white-space: pre-line; max-width: 100%;">{item.desc}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="closing" aria-labelledby="closing-title">
+    <Contour class="closing-contour" />
+    <div class="shell closing-grid">
+      <div data-reveal>
+        <p class="eyebrow"><T k="home.closing.eyebrow" /></p>
+        <T k="home.closing.heading" as="h2" class="display" id="closing-title" />
+      </div>
+      <div class="closing-side" data-reveal>
+        <p><T k="home.closing.body" /></p>
+        <div class="closing-actions">
+          <a class="btn btn--primary" href="/contact">
+            <T k="home.closing.primary" />
+            <span aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn--ghost" href="/about">
+            <T k="home.closing.secondary" />
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
