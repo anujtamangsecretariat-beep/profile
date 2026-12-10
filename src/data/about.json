@@ -1,14 +1,13 @@
 {
-  "image": "",
   "en": {
     "hero": {
       "eyebrow": "About Anuj",
       "name": "Anuj Tamang",
-      "headline": "The name is only a word — <em>the person is a story.</em>",
+      "headline": "I LOVE NEPAL",
       "intro": "A photograph shows the face; it rarely shows the person. The person is known through thought, temperament, and the way one treats the people in front of them. This page is a small attempt at that second portrait.",
       "support": "Beyond a name — a journey still being written.",
-      "imageAlt": "Anuj Tamang",
-      "imageCaption": "Anuj Tamang · Nepal"
+      "imageCaption": "Anuj Tamang · Nepal",
+      "imageAlt": "Anuj Tamang"
     },
     "essay": [
       {
@@ -36,8 +35,8 @@
       "headline": "नाम त केवल शब्द हो — <em>मान्छे भने एउटा कथा हो।</em>",
       "intro": "तस्बिरमा अनुहार देखिन्छ, तर मान्छे देखिँदैन। मान्छे आफ्नो सोच, स्वभाव र आफूसामु उभिएका मान्छेहरूसँग व्यवहार गर्ने तरिकाबाट चिनिन्छ। यो पृष्ठ त्यही दोस्रो परिचय गराउने सानो प्रयास हो।",
       "support": "एउटा नामभन्दा पर, निरन्तर बन्दै गरेको जीवनयात्रा।",
-      "imageAlt": "अनुज तामाङ",
-      "imageCaption": "अनुज तामाङ · नेपाल"
+      "imageCaption": "अनुज तामाङ · नेपाल",
+      "imageAlt": "अनुज तामाङ"
     },
     "essay": [
       {
