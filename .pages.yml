@@ -4,7 +4,7 @@ media:
 
 content:
   - name: hero_section
-    label: Hero Section (English / नेपाली)
+    label: "1. Home — Hero & Style"
     type: file
     path: src/data/hero.json
     fields:
@@ -14,28 +14,42 @@ content:
         options:
           values:
             - value: font-editorial
-              label: Classic Editorial (Default)
-            - value: font-modern
+              label: Editorial (Classic Serif)
+            - value: font-sans
               label: Modern Clean (Sans-Serif)
-            - value: font-bold
-              label: Bold Display
+            - value: font-serif
+              label: Traditional Serif
+      - name: accentColor
+        label: Highlighted Text Accent Color
+        type: select
+        options:
+          values:
+            - value: default
+              label: Default Theme Color
+            - value: "#15803d"
+              label: Forest Green
+            - value: "#1d4ed8"
+              label: Royal Blue
+            - value: "#b45309"
+              label: Warm Gold
+            - value: "#991b1b"
+              label: Deep Crimson
+      - name: image
+        label: Hero Portrait Photo
+        type: image
       - name: en
-        label: English Text
+        label: English Text (Hero)
         type: object
         fields:
           - name: eyebrow
             label: Top Label (Eyebrow)
             type: string
           - name: statement
-            label: Main Hero Heading (Select text for Bold/Italic)
+            label: Main Hero Heading (Select words for Bold/Italic)
             type: rich-text
-            options:
-              format: html
           - name: intro
             label: Intro Paragraph
             type: rich-text
-            options:
-              format: html
           - name: primary
             label: Primary Button Text
             type: string
@@ -45,78 +59,729 @@ content:
           - name: themes
             label: Bottom Themes Line
             type: string
+          - name: imageCaption
+            label: Photo Caption
+            type: string
+          - name: imageAlt
+            label: Photo Alt Text (Accessibility)
+            type: string
       - name: ne
-        label: Nepali Text (नेपाली)
+        label: Nepali Text (नेपाली — Hero)
         type: object
         fields:
           - name: eyebrow
-            label: Top Label (नेपाली)
+            label: शीर्ष लेबल (Eyebrow)
             type: string
           - name: statement
-            label: Main Hero Heading (नेपाली - Bold/Italic supported)
+            label: मुख्य शीर्षक (Bold/Italic छान्नुहोस्)
             type: rich-text
-            options:
-              format: html
           - name: intro
-            label: Intro Paragraph (नेपाली)
+            label: परिचय अनुच्छेद
             type: rich-text
-            options:
-              format: html
           - name: primary
-            label: Primary Button Text (नेपाली)
+            label: मुख्य बटन
             type: string
           - name: secondary
-            label: Secondary Button Text (नेपाली)
+            label: दोस्रो बटन
             type: string
           - name: themes
-            label: Bottom Themes Line (नेपाली)
+            label: तलको मुख्य विषयहरू
+            type: string
+          - name: imageCaption
+            label: तस्बिर क्याप्सन
+            type: string
+          - name: imageAlt
+            label: तस्बिर विवरण (Alt Text)
             type: string
 
-  - name: site_profile
-    label: Site Info & Contact
+  - name: home_sections
+    label: "2. Home — About, Voice & Closing"
+    type: file
+    path: src/data/home-sections.json
+    fields:
+      - name: en
+        label: English Text (Home Sections)
+        type: object
+        fields:
+          - name: about
+            label: Section 01 — About Preview
+            type: object
+            fields:
+              - name: label
+                label: Section Label
+                type: string
+              - name: heading
+                label: Section Heading
+                type: rich-text
+              - name: body
+                label: Section Paragraph
+                type: rich-text
+          - name: principles
+            label: Section 02 — Voice of a Generation
+            type: object
+            fields:
+              - name: label
+                label: Section Label
+                type: string
+              - name: heading
+                label: Optional Section Heading
+                type: string
+              - name: items
+                label: Articles / Essays
+                type: list
+                fields:
+                  - name: numeral
+                    label: Number / Numeral (Optional)
+                    type: string
+                  - name: title
+                    label: Article Title
+                    type: string
+                  - name: desc
+                    label: Full Article Text
+                    type: rich-text
+          - name: closing
+            label: Home Closing Section
+            type: object
+            fields:
+              - name: eyebrow
+                label: Top Label (Eyebrow)
+                type: string
+              - name: heading
+                label: Closing Heading
+                type: rich-text
+              - name: body
+                label: Closing Paragraph
+                type: rich-text
+              - name: primary
+                label: Primary Button
+                type: string
+              - name: secondary
+                label: Secondary Button
+                type: string
+      - name: ne
+        label: Nepali Text (नेपाली — Home Sections)
+        type: object
+        fields:
+          - name: about
+            label: खण्ड ०१ — परिचय
+            type: object
+            fields:
+              - name: label
+                label: खण्ड लेबल
+                type: string
+              - name: heading
+                label: मुख्य शीर्षक
+                type: rich-text
+              - name: body
+                label: मुख्य अनुच्छेद
+                type: rich-text
+          - name: principles
+            label: खण्ड ०२ — पुस्ताको आवाज
+            type: object
+            fields:
+              - name: label
+                label: खण्ड लेबल
+                type: string
+              - name: heading
+                label: वैकल्पिक शीर्षक
+                type: string
+              - name: items
+                label: लेखहरू
+                type: list
+                fields:
+                  - name: numeral
+                    label: नम्बर (वैकल्पिक)
+                    type: string
+                  - name: title
+                    label: लेखको शीर्षक
+                    type: string
+                  - name: desc
+                    label: पूरा लेख
+                    type: rich-text
+          - name: closing
+            label: गृहपृष्ठ अन्तिम खण्ड
+            type: object
+            fields:
+              - name: eyebrow
+                label: शीर्ष लेबल
+                type: string
+              - name: heading
+                label: अन्तिम शीर्षक
+                type: rich-text
+              - name: body
+                label: अन्तिम अनुच्छेद
+                type: rich-text
+              - name: primary
+                label: मुख्य बटन
+                type: string
+              - name: secondary
+                label: दोस्रो बटन
+                type: string
+
+  - name: about_page
+    label: "3. About Page (परिचय पृष्ठ)"
+    type: file
+    path: src/data/about.json
+    fields:
+      - name: image
+        label: About Page Portrait Photo
+        type: image
+      - name: en
+        label: English Text (About Page)
+        type: object
+        fields:
+          - name: hero
+            label: About Header
+            type: object
+            fields:
+              - name: eyebrow
+                label: Top Label
+                type: string
+              - name: name
+                label: Display Name
+                type: string
+              - name: headline
+                label: Main Headline
+                type: rich-text
+              - name: intro
+                label: Intro Paragraph
+                type: rich-text
+              - name: support
+                label: Supporting Line
+                type: string
+              - name: imageCaption
+                label: Photo Caption
+                type: string
+              - name: imageAlt
+                label: Photo Alt Text
+                type: string
+          - name: essay
+            label: Story Paragraphs (Add / Edit / Reorder)
+            type: list
+            fields:
+              - name: text
+                label: Paragraph
+                type: rich-text
+          - name: closing
+            label: About Closing Section
+            type: object
+            fields:
+              - name: eyebrow
+                label: Top Label
+                type: string
+              - name: heading
+                label: Closing Heading
+                type: rich-text
+              - name: body
+                label: Closing Body
+                type: rich-text
+              - name: ctaContact
+                label: Contact Button
+                type: string
+              - name: ctaHome
+                label: Home Button
+                type: string
+      - name: ne
+        label: Nepali Text (नेपाली — About Page)
+        type: object
+        fields:
+          - name: hero
+            label: परिचय शीर्ष भाग
+            type: object
+            fields:
+              - name: eyebrow
+                label: शीर्ष लेबल
+                type: string
+              - name: name
+                label: नाम
+                type: string
+              - name: headline
+                label: मुख्य शीर्षक
+                type: rich-text
+              - name: intro
+                label: परिचय अनुच्छेद
+                type: rich-text
+              - name: support
+                label: सहायक वाक्य
+                type: string
+              - name: imageCaption
+                label: तस्बिर क्याप्सन
+                type: string
+              - name: imageAlt
+                label: तस्बिर विवरण
+                type: string
+          - name: essay
+            label: कथाका अनुच्छेदहरू (थप्नुहोस् / सम्पादन गर्नुहोस्)
+            type: list
+            fields:
+              - name: text
+                label: अनुच्छेद
+                type: rich-text
+          - name: closing
+            label: परिचय अन्तिम खण्ड
+            type: object
+            fields:
+              - name: eyebrow
+                label: शीर्ष लेबल
+                type: string
+              - name: heading
+                label: अन्तिम शीर्षक
+                type: rich-text
+              - name: body
+                label: अन्तिम अनुच्छेद
+                type: rich-text
+              - name: ctaContact
+                label: सम्पर्क बटन
+                type: string
+              - name: ctaHome
+                label: गृहपृष्ठ बटन
+                type: string
+
+  - name: contact_page
+    label: "4. Contact Page (सम्पर्क पृष्ठ)"
+    type: file
+    path: src/data/contact.json
+    fields:
+      - name: en
+        label: English Text (Contact Page)
+        type: object
+        fields:
+          - name: hero
+            label: Contact Header
+            type: object
+            fields:
+              - name: eyebrow
+                label: Top Label
+                type: string
+              - name: heading
+                label: Main Heading
+                type: string
+              - name: intro
+                label: Intro Text
+                type: rich-text
+          - name: card
+            label: Direct Contact Card
+            type: object
+            fields:
+              - name: label
+                label: Card Label
+                type: string
+              - name: heading
+                label: Card Heading
+                type: string
+              - name: phone
+                label: Phone Label
+                type: string
+              - name: phoneMissing
+                label: Message When Phone Not Published
+                type: string
+              - name: emailMissing
+                label: Message When Email Not Published
+                type: string
+              - name: locationValue
+                label: Location Text
+                type: string
+          - name: form
+            label: Message Form Labels
+            type: object
+            fields:
+              - name: label
+                label: Form Label
+                type: string
+              - name: heading
+                label: Form Heading
+                type: string
+              - name: nameLabel
+                label: Name Field Label
+                type: string
+              - name: namePlaceholder
+                label: Name Field Placeholder
+                type: string
+              - name: phoneLabel
+                label: Phone Field Label
+                type: string
+              - name: phonePlaceholder
+                label: Phone Field Placeholder
+                type: string
+              - name: messageLabel
+                label: Message Field Label
+                type: string
+              - name: messagePlaceholder
+                label: Message Field Placeholder
+                type: string
+              - name: submit
+                label: Submit Button Text
+                type: string
+              - name: hint
+                label: Helper Hint Below Form
+                type: text
+              - name: pendingNote
+                label: Pending Verification Note
+                type: string
+              - name: subject
+                label: Default Email Subject
+                type: string
+      - name: ne
+        label: Nepali Text (नेपाली — Contact Page)
+        type: object
+        fields:
+          - name: hero
+            label: सम्पर्क शीर्ष भाग
+            type: object
+            fields:
+              - name: eyebrow
+                label: शीर्ष लेबल
+                type: string
+              - name: heading
+                label: मुख्य शीर्षक
+                type: string
+              - name: intro
+                label: परिचय वाक्य
+                type: rich-text
+          - name: card
+            label: सिधा सम्पर्क कार्ड
+            type: object
+            fields:
+              - name: label
+                label: कार्ड लेबल
+                type: string
+              - name: heading
+                label: कार्ड शीर्षक
+                type: string
+              - name: phone
+                label: फोन लेबल
+                type: string
+              - name: phoneMissing
+                label: फोन नभएको सन्देश
+                type: string
+              - name: emailMissing
+                label: इमेल नभएको सन्देश
+                type: string
+              - name: locationValue
+                label: स्थान
+                type: string
+          - name: form
+            label: सन्देश फारम लेबलहरू
+            type: object
+            fields:
+              - name: label
+                label: फारम लेबल
+                type: string
+              - name: heading
+                label: फारम शीर्षक
+                type: string
+              - name: nameLabel
+                label: नाम लेबल
+                type: string
+              - name: namePlaceholder
+                label: नाम प्लेसहोल्डर
+                type: string
+              - name: phoneLabel
+                label: मोबाइल नम्बर लेबल
+                type: string
+              - name: phonePlaceholder
+                label: मोबाइल नम्बर प्लेसहोल्डर
+                type: string
+              - name: messageLabel
+                label: सन्देश लेबल
+                type: string
+              - name: messagePlaceholder
+                label: सन्देश प्लेसहोल्डर
+                type: string
+              - name: submit
+                label: पठाउनुहोस् बटन
+                type: string
+              - name: hint
+                label: फारम तलको जानकारी
+                type: text
+              - name: pendingNote
+                label: पुष्टि बाँकी सन्देश
+                type: string
+              - name: subject
+                label: इमेल विषय
+                type: string
+
+  - name: site_chrome
+    label: "5. Navigation, Brand, Footer & SEO"
+    type: file
+    path: src/data/site.json
+    fields:
+      - name: en
+        label: English Text (Header, Footer & Buttons)
+        type: object
+        fields:
+          - name: brand
+            label: Site Brand / Header Name
+            type: object
+            fields:
+              - name: name
+                label: Brand Name
+                type: string
+              - name: initials
+                label: Logo Initial
+                type: string
+              - name: location
+                label: Location
+                type: string
+              - name: tagline
+                label: Brand Tagline
+                type: string
+              - name: home
+                label: Home Aria Label
+                type: string
+          - name: nav
+            label: Navigation Menu
+            type: object
+            fields:
+              - name: home
+                label: Home Link
+                type: string
+              - name: about
+                label: About Link
+                type: string
+              - name: contact
+                label: Contact Link
+                type: string
+              - name: menu
+                label: Mobile Menu Label
+                type: string
+          - name: footer
+            label: Footer Text
+            type: object
+            fields:
+              - name: tagline
+                label: Footer Tagline
+                type: string
+              - name: explore
+                label: Explore Column Heading
+                type: string
+              - name: contact
+                label: Contact Column Heading
+                type: string
+              - name: backToTop
+                label: Back to Top Label
+                type: string
+              - name: rights
+                label: Copyright Rights Text
+                type: string
+              - name: note
+                label: Bottom Note
+                type: string
+          - name: common
+            label: Shared Buttons & Labels
+            type: object
+            fields:
+              - name: readStory
+                label: Read Story Button
+                type: string
+              - name: getInTouch
+                label: Get in Touch Button
+                type: string
+              - name: readAbout
+                label: Read About Button
+                type: string
+              - name: backHome
+                label: Back Home Button
+                type: string
+              - name: email
+                label: Email Label
+                type: string
+              - name: social
+                label: Social Label
+                type: string
+              - name: location
+                label: Location Label
+                type: string
+              - name: notPublished
+                label: Not Published Label
+                type: string
+              - name: opensInNewTab
+                label: Opens in New Tab Hint
+                type: string
+              - name: copyEmail
+                label: Copy Email Button
+                type: string
+              - name: copied
+                label: Copied Confirmation
+                type: string
+              - name: copyFailed
+                label: Copy Failed Message
+                type: string
+              - name: writeEmail
+                label: Write Email Button
+                type: string
+              - name: emailHint
+                label: Email App Hint
+                type: string
+              - name: pending
+                label: Pending Label
+                type: string
+          - name: meta
+            label: Browser Tab Titles & Google Descriptions (SEO)
+            type: object
+            fields:
+              - name: homeTitle
+                label: Home Page Title
+                type: string
+              - name: homeDescription
+                label: Home Page Description
+                type: text
+              - name: aboutTitle
+                label: About Page Title
+                type: string
+              - name: aboutDescription
+                label: About Page Description
+                type: text
+              - name: contactTitle
+                label: Contact Page Title
+                type: string
+              - name: contactDescription
+                label: Contact Page Description
+                type: text
+      - name: ne
+        label: Nepali Text (नेपाली — Header, Footer & Buttons)
+        type: object
+        fields:
+          - name: brand
+            label: वेबसाइट नाम / ब्रान्ड
+            type: object
+            fields:
+              - name: name
+                label: नाम
+                type: string
+              - name: initials
+                label: लोगो अक्षर
+                type: string
+              - name: location
+                label: स्थान
+                type: string
+              - name: tagline
+                label: ट्यागलाइन
+                type: string
+              - name: home
+                label: गृहपृष्ठ लेबल
+                type: string
+          - name: nav
+            label: नेभिगेसन मेनु
+            type: object
+            fields:
+              - name: home
+                label: गृह
+                type: string
+              - name: about
+                label: परिचय
+                type: string
+              - name: contact
+                label: सम्पर्क
+                type: string
+              - name: menu
+                label: मेनु
+                type: string
+          - name: footer
+            label: फुटर
+            type: object
+            fields:
+              - name: tagline
+                label: फुटर ट्यागलाइन
+                type: string
+              - name: explore
+                label: अन्वेषण शीर्षक
+                type: string
+              - name: contact
+                label: सम्पर्क शीर्षक
+                type: string
+              - name: backToTop
+                label: माथि जानुहोस्
+                type: string
+              - name: rights
+                label: सर्वाधिकार वाक्य
+                type: string
+              - name: note
+                label: तलको नोट
+                type: string
+          - name: common
+            label: साझा बटन र लेबलहरू
+            type: object
+            fields:
+              - name: readStory
+                label: कथा पढ्नुहोस् बटन
+                type: string
+              - name: getInTouch
+                label: सम्पर्क गर्नुहोस् बटन
+                type: string
+              - name: readAbout
+                label: परिचय पढ्नुहोस् बटन
+                type: string
+              - name: backHome
+                label: गृहपृष्ठ फर्कनुहोस् बटन
+                type: string
+              - name: email
+                label: इमेल
+                type: string
+              - name: social
+                label: सामाजिक सञ्जाल
+                type: string
+              - name: location
+                label: स्थान
+                type: string
+              - name: notPublished
+                label: प्रकाशित छैन
+                type: string
+              - name: opensInNewTab
+                label: नयाँ ट्याब सूचना
+                type: string
+              - name: copyEmail
+                label: इमेल प्रतिलिपि बटन
+                type: string
+              - name: copied
+                label: प्रतिलिपि भयो सन्देश
+                type: string
+              - name: copyFailed
+                label: प्रतिलिपि असफल सन्देश
+                type: string
+              - name: writeEmail
+                label: इमेल लेख्नुहोस् बटन
+                type: string
+              - name: emailHint
+                label: इमेल एप सूचना
+                type: string
+              - name: pending
+                label: पुष्टि बाँकी
+                type: string
+          - name: meta
+            label: SEO शीर्षक र विवरण
+            type: object
+            fields:
+              - name: homeTitle
+                label: गृहपृष्ठ शीर्षक
+                type: string
+              - name: homeDescription
+                label: गृहपृष्ठ विवरण
+                type: text
+              - name: aboutTitle
+                label: परिचय पृष्ठ शीर्षक
+                type: string
+              - name: aboutDescription
+                label: परिचय पृष्ठ विवरण
+                type: text
+              - name: contactTitle
+                label: सम्पर्क पृष्ठ शीर्षक
+                type: string
+              - name: contactDescription
+                label: सम्पर्क पृष्ठ विवरण
+                type: text
+
+  - name: profile
+    label: "6. Site Info & Contact"
     type: file
     path: src/data/profile.json
     fields:
-      - name: name
-        label: Full Name (English)
-        type: string
-      - name: nameNe
-        label: Full Name (नेपाली)
-        type: string
-      - name: description
-        label: Site Description
-        type: text
-      - name: location
-        label: Location
-        type: string
       - name: email
-        label: Contact Email
+        label: Email Address
         type: string
       - name: phone
         label: Phone Number
         type: string
-      - name: url
-        label: Website URL
+      - name: location
+        label: Location
         type: string
-      - name: ogImage
-        label: Social Share Cover Image
-        type: image
-      - name: social
-        label: Social Media Links
-        type: object
-        fields:
-          - name: facebook
-            label: Facebook URL
-            type: string
-          - name: instagram
-            label: Instagram URL
-            type: string
-          - name: linkedin
-            label: LinkedIn URL
-            type: string
-          - name: youtube
-            label: YouTube URL
-            type: string
-          - name: tiktok
-            label: TikTok URL
-            type: string
