@@ -5,6 +5,7 @@ import T from '../components/T.astro';
 import Contour from '../components/Contour.astro';
 import portrait from '../assets/anuj-portrait-tall.jpg';
 import { translationsFor } from '../lib/i18n';
+import { heroStyle } from '../data/translations';
 import type { Language } from '../lib/i18n';
 import type { PageMeta } from '../lib/types';
 
@@ -29,7 +30,7 @@ const languages: Language[] = ['en', 'ne'];
   ogImage="/og/default.jpg"
   personSchema
 >
-  <section class="hero" aria-labelledby="hero-title">
+  <section class={`hero ${heroStyle}`} aria-labelledby="hero-title">
     <Contour class="hero-contour" />
     <div class="shell">
       <div class="hero-top">
@@ -159,3 +160,26 @@ const languages: Language[] = ['en', 'ne'];
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  /* 1. Classic Editorial (Default) */
+  .hero.font-editorial .hero-statement,
+  .hero.font-editorial .hero-name {
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+
+  /* 2. Modern Clean (Sans-Serif) */
+  .hero.font-modern .hero-statement,
+  .hero.font-modern .hero-name {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  /* 3. Bold Display */
+  .hero.font-bold .hero-statement,
+  .hero.font-bold .hero-name {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+</style>

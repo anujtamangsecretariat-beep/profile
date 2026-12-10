@@ -1,0 +1,122 @@
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: hero_section
+    label: Hero Section (English / नेपाली)
+    type: file
+    path: src/data/hero.json
+    fields:
+      - name: fontStyle
+        label: Hero Font Style
+        type: select
+        options:
+          values:
+            - value: font-editorial
+              label: Classic Editorial (Default)
+            - value: font-modern
+              label: Modern Clean (Sans-Serif)
+            - value: font-bold
+              label: Bold Display
+      - name: en
+        label: English Text
+        type: object
+        fields:
+          - name: eyebrow
+            label: Top Label (Eyebrow)
+            type: string
+          - name: statement
+            label: Main Hero Heading (Select text for Bold/Italic)
+            type: rich-text
+            options:
+              format: html
+          - name: intro
+            label: Intro Paragraph
+            type: rich-text
+            options:
+              format: html
+          - name: primary
+            label: Primary Button Text
+            type: string
+          - name: secondary
+            label: Secondary Button Text
+            type: string
+          - name: themes
+            label: Bottom Themes Line
+            type: string
+      - name: ne
+        label: Nepali Text (नेपाली)
+        type: object
+        fields:
+          - name: eyebrow
+            label: Top Label (नेपाली)
+            type: string
+          - name: statement
+            label: Main Hero Heading (नेपाली - Bold/Italic supported)
+            type: rich-text
+            options:
+              format: html
+          - name: intro
+            label: Intro Paragraph (नेपाली)
+            type: rich-text
+            options:
+              format: html
+          - name: primary
+            label: Primary Button Text (नेपाली)
+            type: string
+          - name: secondary
+            label: Secondary Button Text (नेपाली)
+            type: string
+          - name: themes
+            label: Bottom Themes Line (नेपाली)
+            type: string
+
+  - name: site_profile
+    label: Site Info & Contact
+    type: file
+    path: src/data/profile.json
+    fields:
+      - name: name
+        label: Full Name (English)
+        type: string
+      - name: nameNe
+        label: Full Name (नेपाली)
+        type: string
+      - name: description
+        label: Site Description
+        type: text
+      - name: location
+        label: Location
+        type: string
+      - name: email
+        label: Contact Email
+        type: string
+      - name: phone
+        label: Phone Number
+        type: string
+      - name: url
+        label: Website URL
+        type: string
+      - name: ogImage
+        label: Social Share Cover Image
+        type: image
+      - name: social
+        label: Social Media Links
+        type: object
+        fields:
+          - name: facebook
+            label: Facebook URL
+            type: string
+          - name: instagram
+            label: Instagram URL
+            type: string
+          - name: linkedin
+            label: LinkedIn URL
+            type: string
+          - name: youtube
+            label: YouTube URL
+            type: string
+          - name: tiktok
+            label: TikTok URL
+            type: string
