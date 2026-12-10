@@ -5,7 +5,7 @@ import T from '../components/T.astro';
 import Contour from '../components/Contour.astro';
 import portrait from '../assets/anuj-portrait-tall.jpg';
 import { translationsFor } from '../lib/i18n';
-import { heroStyle } from '../data/translations';
+import heroData from '../data/hero.json';
 import type { Language } from '../lib/i18n';
 import type { PageMeta } from '../lib/types';
 
@@ -14,6 +14,13 @@ interface Principle {
   title: string;
   desc: string;
 }
+
+const hero = heroData as Record<string, unknown>;
+const heroStyle =
+  (typeof hero.fontStyle === 'string' && hero.fontStyle) ||
+  (typeof hero.heroStyle === 'string' && hero.heroStyle) ||
+  (typeof hero.style === 'string' && hero.style) ||
+  'font-editorial';
 
 const page = translationsFor<PageMeta>('meta.pages.home');
 const heroAlt = translationsFor('home.hero.imageAlt');
