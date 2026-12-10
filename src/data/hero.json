@@ -1,5 +1,7 @@
 {
-  "fontStyle": "font-modern",
+  "fontStyle": "font-serif",
+  "accentColor": "default",
+  "image": "/images/33-2.jpeg",
   "en": {
     "eyebrow": "Nepal · Personal website",
     "statement": "Turning life’s challenges into <em>quiet strength</em> — and strength into care for others.",
