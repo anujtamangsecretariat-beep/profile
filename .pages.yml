@@ -128,7 +128,8 @@ content:
                 type: string
               - name: items
                 label: Articles / Essays
-                type: list
+                type: object
+                list: true
                 fields:
                   - name: numeral
                     label: Number / Numeral (Optional)
@@ -187,7 +188,8 @@ content:
                 type: string
               - name: items
                 label: लेखहरू
-                type: list
+                type: object
+                list: true
                 fields:
                   - name: numeral
                     label: नम्बर (वैकल्पिक)
@@ -257,7 +259,8 @@ content:
                 type: string
           - name: essay
             label: Story Paragraphs (Add / Edit / Reorder)
-            type: list
+            type: object
+            list: true
             fields:
               - name: text
                 label: Paragraph
@@ -312,7 +315,8 @@ content:
                 type: string
           - name: essay
             label: कथाका अनुच्छेदहरू (थप्नुहोस् / सम्पादन गर्नुहोस्)
-            type: list
+            type: object
+            list: true
             fields:
               - name: text
                 label: अनुच्छेद
