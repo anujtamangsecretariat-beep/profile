@@ -1,0 +1,60 @@
+{
+  "en": {
+    "hero": {
+      "eyebrow": "Contact",
+      "heading": "Let’s talk.",
+      "intro": "Call, write below, or send a message straight from your mail app — every word goes to Anuj’s inbox."
+    },
+    "card": {
+      "label": "Direct contact",
+      "heading": "The shortest route.",
+      "phone": "Phone",
+      "phoneMissing": "The phone number has not been published yet.",
+      "emailMissing": "The email address has not been published yet.",
+      "locationValue": "Nepal"
+    },
+    "form": {
+      "label": "Write a message",
+      "heading": "Write your problem or thought — it lands in Anuj’s inbox.",
+      "nameLabel": "Your name",
+      "namePlaceholder": "Type your name (optional)",
+      "phoneLabel": "Your mobile number",
+      "phonePlaceholder": "Type your number (optional)",
+      "messageLabel": "Your message",
+      "messagePlaceholder": "Write your problem, idea, or question here…",
+      "submit": "Send",
+      "hint": "On a phone, send opens the mail app (Gmail) with your message already written — just press send there. On a computer, it opens Gmail in the browser.",
+      "pendingNote": "The message feature activates once the email address is verified.",
+      "subject": "Message from the website"
+    }
+  },
+  "ne": {
+    "hero": {
+      "eyebrow": "सम्पर्क",
+      "heading": "कुरा गरौँ।",
+      "intro": "फोन गर्नुहोस्, तल लेख्नुहोस्, वा आफ्नै मेल एपबाट सन्देश पठाउनुहोस् — हरेक शब्द सिधै अनुजको इनबक्समा पुग्छ।"
+    },
+    "card": {
+      "label": "सिधा सम्पर्क",
+      "heading": "सबैभन्दा छोटो बाटो।",
+      "phone": "फोन",
+      "phoneMissing": "फोन नम्बर अझै प्रकाशित भएको छैन।",
+      "emailMissing": "इमेल ठेगाना अझै प्रकाशित भएको छैन।",
+      "locationValue": "नेपाल"
+    },
+    "form": {
+      "label": "सन्देश लेख्नुहोस्",
+      "heading": "आफ्नो समस्या वा विचार लेख्नुहोस् — यो सिधै अनुजको इनबक्समा पुग्छ।",
+      "nameLabel": "तपाईंको नाम",
+      "namePlaceholder": "आफ्नो नाम लेख्नुहोस् (इच्छाए)",
+      "phoneLabel": "तपाईंको मोबाइल नम्बर",
+      "phonePlaceholder": "आफ्नो नम्बर लेख्नुहोस् (इच्छाए)",
+      "messageLabel": "तपाईंको सन्देश",
+      "messagePlaceholder": "आफ्नो समस्या, विचार वा प्रश्न यहाँ लेख्नुहोस्…",
+      "submit": "पठाउनुहोस्",
+      "hint": "फोनमा यो बटनले मेल एप (Gmail) खोल्छ — तपाईंको सन्देश पहिले नै लेखिएको हुन्छ, गएर Send थिच्नुपर्छ। कम्प्युटरमा ब्राउजरमा Gmail खुल्छ।",
+      "pendingNote": "इमेल ठेगाना पुष्टि भएपछि यहीँबाट सन्देश पठाउन सकिनेछ।",
+      "subject": "वेबसाइटबाट सन्देश"
+    }
+  }
+}

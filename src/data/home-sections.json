@@ -1,0 +1,52 @@
+{
+  "en": {
+    "about": {
+      "label": "01 — About",
+      "heading": "<em>To be good, to live meaningfully.</em>",
+      "body": "I believe the true worth of a person is not measured by how much they have achieved, but by how they treat others and the difference their presence makes. I value honesty, empathy, and a commitment to lifelong learning as the foundations of life. Life does not always go the way we want, but hardships can teach us to be more sensitive, compassionate, and responsible. I strive to understand myself better, push beyond my limits, and do my part to make a positive difference wherever I can."
+    },
+    "principles": {
+      "label": "02 — Voice of a Generation",
+      "heading": "",
+      "items": [
+        {
+          "numeral": "",
+          "title": "The voice of a generation, a question for the future",
+          "desc": "Nepal’s Gen Z movement on Bhadra 23, 2082 brought the growing demand for change among young Nepalis to the forefront of national debate. Widespread frustration over corruption, lack of accountability, and restrictions on freedom of expression pushed young people to question the direction of their country and their own future.\n\nIn my view, change is not just about transforming systems — it also means changing our way of thinking, our behavior, and our sense of responsibility. Listening to young voices, respecting differing opinions, and refusing to stay silent in the face of injustice are all essential to building a better society.\n\nThe desire for change is necessary, but so is the willingness to pursue it with honesty, wisdom, and human compassion. After all, the future is not built merely by the courage to ask questions, but by the persistent effort to take responsibility for finding answers.\n\nI believe that thinking this way, a personal website can be more than just an introduction — it can be a space that reflects a commitment to becoming a better person, a deeper understanding of one’s generation, and a sense of responsibility towards society."
+        }
+      ]
+    },
+    "closing": {
+      "eyebrow": "A final thought",
+      "heading": "However far the road goes, <em>it is better travelled with others.</em>",
+      "body": "If Anuj’s story resonates, or if there is something worth building together, the door is open.",
+      "primary": "Get in touch",
+      "secondary": "Read about Anuj"
+    }
+  },
+  "ne": {
+    "about": {
+      "label": "०१ — परिचय",
+      "heading": "<em>असल हुनु, अर्थपूर्ण जीवन जिउनु।</em>",
+      "body": "मेरो विश्वास सरल छ—मान्छेको वास्तविक मूल्य उसले कति हासिल गर्‍यो भन्ने कुराले मात्र होइन, उसले अरूप्रति कस्तो व्यवहार गर्‍यो र आफ्नो उपस्थितिले कस्तो फरक पार्‍यो भन्ने कुराले पनि निर्धारण गर्छ। म इमानदारी, सहानुभूति र निरन्तर सिकाइलाई जीवनका महत्त्वपूर्ण आधार मान्छु। जीवन सधैँ आफूले चाहेझैँ हुँदैन। तर कठिनाइले हामीलाई अझ संवेदनशील, सहानुभूतिपूर्ण र जिम्मेवार बन्न सिकाउन सक्छ। म आफूलाई बुझ्दै, आफ्ना सीमाहरू पार गर्दै र जहाँ सकूँ त्यहाँ सकारात्मक फरक पार्न योगदान दिँदै अघि बढ्न चाहन्छु।"
+    },
+    "principles": {
+      "label": "०२ — पुस्ताको आवाज",
+      "heading": "",
+      "items": [
+        {
+          "numeral": "",
+          "title": "एउटा पुस्ताको आवाज, भविष्यप्रतिको प्रश्न",
+          "desc": "२०८२ भदौ २३ गतेको नेपालको Gen Z आन्दोलनले नेपाली युवाहरूबीच बढ्दै गएको परिवर्तनको चाहनालाई राष्ट्रिय बहसको केन्द्रमा ल्यायो। भ्रष्टाचार, जवाफदेहिताको अभाव र अभिव्यक्ति स्वतन्त्रतामाथिका प्रतिबन्धप्रतिको व्यापक असन्तुष्टिले युवाहरूलाई आफ्नो देश र आफ्नै भविष्यको दिशाबारे प्रश्न उठाउन प्रेरित गर्‍यो।\n\nमेरो विचारमा, परिवर्तनको अर्थ केवल व्यवस्था बदलिनु होइन; सोच, व्यवहार र जिम्मेवारीप्रतिको दृष्टिकोण बदलिनु पनि हो। युवाको आवाज सुन्नु, फरक विचारलाई सम्मान गर्नु र अन्यायको सामु मौन नबस्नु एउटा राम्रो समाज निर्माणका महत्त्वपूर्ण आधार हुन्।\n\nपरिवर्तनको चाहना राख्नु जति आवश्यक छ, त्यसलाई इमानदारी, विवेक र मानवीय संवेदनासँग अघि बढाउनु पनि उत्तिकै महत्त्वपूर्ण छ। किनकि भविष्य केवल प्रश्न उठाउने साहसले होइन, ती प्रश्नको उत्तर खोज्न जिम्मेवारी लिने निरन्तर प्रयासले पनि निर्माण हुन्छ।\n\nमेरो विश्वास छ, यसरी सोच्दा एउटा व्यक्तिगत वेबसाइट केवल परिचयभन्दा पर हुन सक्छ — यो अझ राम्रो मान्छे बन्ने प्रतिबद्धता, आफ्नो पुस्तालाई अझ गहिरो बुझाइ र समाजप्रतिको जिम्मेवारी झल्काउने एउटा ठाउँ हुन सक्छ।"
+        }
+      ]
+    },
+    "closing": {
+      "eyebrow": "एउटा अन्तिम विचार",
+      "heading": "बाटो जति लामो भए पनि, <em>अरूसँगै हिँडुँदा अझ राम्रो हुन्छ।</em>",
+      "body": "अनुजको कथाले मन छोएको भए, वा सँगै बनाउन लायक केही छ भने, ढोका खुला छ।",
+      "primary": "सम्पर्क गर्नुहोस्",
+      "secondary": "अनुजको बारेमा पढ्नुहोस्"
+    }
+  }
+}

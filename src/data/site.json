@@ -1,0 +1,98 @@
+{
+  "en": {
+    "brand": {
+      "name": "Anuj Tamang",
+      "initials": "A",
+      "location": "Nepal",
+      "tagline": "A personal website from Nepal.",
+      "home": "Anuj Tamang — home"
+    },
+    "nav": {
+      "home": "Home",
+      "about": "About",
+      "contact": "Contact",
+      "menu": "Menu"
+    },
+    "footer": {
+      "tagline": "A personal website from Nepal.",
+      "explore": "Explore",
+      "contact": "Contact",
+      "backToTop": "Back to top",
+      "rights": "All rights reserved.",
+      "note": "Made to be read slowly."
+    },
+    "common": {
+      "readStory": "Explore my story",
+      "getInTouch": "Get in touch",
+      "readAbout": "Read about Anuj",
+      "backHome": "Back home",
+      "email": "Email",
+      "social": "Social",
+      "location": "Location",
+      "notPublished": "Not published yet",
+      "opensInNewTab": "Opens in a new tab",
+      "copyEmail": "Copy email address",
+      "copied": "Email address copied",
+      "copyFailed": "Could not copy the address",
+      "writeEmail": "Write an email",
+      "emailHint": "This opens your own email app.",
+      "pending": "To be confirmed"
+    },
+    "meta": {
+      "homeTitle": "Anuj Tamang — Personal website from Nepal",
+      "homeDescription": "The personal website of Anuj Tamang (अनुज तामाङ), from Nepal — a story of kindness, resilience, service, and the road ahead.",
+      "aboutTitle": "About Anuj Tamang — Story, values and vision",
+      "aboutDescription": "A respectful portrait of Anuj Tamang: his roots in Nepal, the challenges that shaped him, the values that guide him, and the future he hopes to help build.",
+      "contactTitle": "Contact Anuj Tamang",
+      "contactDescription": "Contact Anuj Tamang — call, email, or write a message that opens straight in Gmail."
+    }
+  },
+  "ne": {
+    "brand": {
+      "name": "अनुज तामाङ",
+      "initials": "अ",
+      "location": "नेपाल",
+      "tagline": "नेपालबाट एउटा व्यक्तिगत वेबसाइट।",
+      "home": "अनुज तामाङ — गृहपृष्ठ"
+    },
+    "nav": {
+      "home": "गृह",
+      "about": "परिचय",
+      "contact": "सम्पर्क",
+      "menu": "मेनु"
+    },
+    "footer": {
+      "tagline": "नेपालबाट एउटा व्यक्तिगत वेबसाइट।",
+      "explore": "अन्वेषण",
+      "contact": "सम्पर्क",
+      "backToTop": "माथि जानुहोस्",
+      "rights": "सर्वाधिकार सुरक्षित।",
+      "note": "धैर्यसाथ पढ्नका लागि बनाइएको।"
+    },
+    "common": {
+      "readStory": "मेरो कथा पढ्नुहोस्",
+      "getInTouch": "सम्पर्क गर्नुहोस्",
+      "readAbout": "अनुजको बारेमा पढ्नुहोस्",
+      "backHome": "गृहपृष्ठ फर्कनुहोस्",
+      "email": "इमेल",
+      "social": "सामाजिक सञ्जाल",
+      "location": "स्थान",
+      "notPublished": "अझै प्रकाशित छैन",
+      "opensInNewTab": "नयाँ ट्याबमा खोलिन्छ",
+      "copyEmail": "इमेल प्रतिलिपि गर्नुहोस्",
+      "copied": "इमेल प्रतिलिपि भयो",
+      "copyFailed": "प्रतिलिपि गर्न सकिएन",
+      "writeEmail": "इमेल लेख्नुहोस्",
+      "emailHint": "यसले तपाईंको आफ्नै इमेल एप खोल्नेछ।",
+      "pending": "पुष्टि हुन बाँकी"
+    },
+    "meta": {
+      "homeTitle": "अनुज तामाङ — नेपालबाट व्यक्तिगत वेबसाइट",
+      "homeDescription": "अनुज तामाङ (Anuj Tamang) को नेपालबाट व्यक्तिगत वेबसाइट — दया, लचकता, सेवा र अघि बढ्ने बाटोको कथा।",
+      "aboutTitle": "अनुज तामाङको परिचय — कथा, मूल्य र दृष्टिकोण",
+      "aboutDescription": "अनुज तामाङको सम्मानजनक परिचय — नेपालमा उहाँका जरा, उहाँलाई बनाएका चुनौतीहरू, उहाँलाई दिशा दिने मूल्यहरू र उहाँले बन्न सघाउन चाहनुभएको भविष्य।",
+      "contactTitle": "अनुज तामाङसँग सम्पर्क",
+      "contactDescription": "अनुज तामाङसँग सम्पर्क — फोन गर्नुहोस्, इमेल लेख्नुहोस्, वा सन्देश लेखी सिधै Gmail बाट पठाउनुहोस्।"
+    }
+  }
+}
